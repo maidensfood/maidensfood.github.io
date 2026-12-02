@@ -3,7 +3,7 @@
    PICTURE: o próprio cardápio; cada categoria abre com um ícone desenhado em tom suave
    COLOUR and TYPE: off-white quente, tinta grafite, vermelho Maidens só nas ações; Montserrat (eco do logo) + Nunito Sans
    LAYOUT: coluna única de até 560px, abas fixas no topo, barra do pedido fixa embaixo */
-:root{color-scheme:light;--bg:#fbf8f5;--card:#fff;--ink:#2a2522;--mut:#8a817b;--line:#efe7e1;--red:#ef0013;--red-d:#c90010;--tint:#fdeeee;--soft:#f6f1ec;--acai:#f1ecf6;--acai-i:#6b4c86;--past:#fbf2e3;--past-i:#b7802a;--cald:#eef4ec;--cald-i:#5d7f52}
+:root{color-scheme:light;--bg:#fbf8f5;--card:#fff;--ink:#2a2522;--mut:#8a817b;--line:#efe7e1;--red:#ef0013;--red-d:#c90010;--tint:#fdeeee;--soft:#f6f1ec;--acai:#f1ecf6;--acai-i:#6b4c86;--past:#fbf2e3;--past-i:#b7802a;--cald:#eef4ec;--cald-i:#5d7f52;--beb:#e8f0f7}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",Arial,Helvetica,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
@@ -26,8 +26,8 @@ header.wrap{padding-top:32px;padding-bottom:18px;text-align:center}
 .fh{margin:0 0 10px;font-weight:600;color:#5d5550}
 
 nav{position:sticky;top:0;z-index:5;background:rgba(251,248,245,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:10px 0}
-.tab{border:0;background:transparent;border-radius:12px;min-height:44px;font-weight:700;font-size:15px;color:var(--mut);transition:background .2s,color .2s}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:10px 0}
+.tab{border:0;background:transparent;border-radius:12px;min-height:44px;padding:0 4px;font-weight:700;font-size:14.5px;color:var(--mut);transition:background .2s,color .2s}
 .tab[aria-current=true]{background:var(--ink);color:#fff}
 
 section{padding:26px 0 6px;min-height:60vh}

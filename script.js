@@ -7,6 +7,7 @@ const HORARIO_TEXTO = 'Seg a sex, 16h às 22h · Dom, 18h às 22h · Sáb fechad
 const BLOQUEAR_FORA_DO_HORARIO = true; // false = deixa enviar pedido com a loja fechada
 
 const ICON = {
+  bebidas:`<svg viewBox="0 0 58 58" aria-hidden="true"><rect width="58" height="58" fill="var(--beb)"/><path d="M33 12h6v5l3 4v24a3 3 0 0 1-3 3h-6a3 3 0 0 1-3-3V21l3-4Z" fill="#4f7fa8"/><rect x="32" y="27" width="8" height="9" rx="1" fill="#fff" opacity=".85"/><rect x="32.5" y="9" width="7" height="4" rx="1" fill="#e85a6c"/><rect x="15" y="22" width="14" height="25" rx="3" fill="#e85a6c"/><rect x="15" y="22" width="14" height="3.5" rx="1.5" fill="#c9b9b3"/><rect x="15" y="43.5" width="14" height="3.5" rx="1.5" fill="#c9b9b3"/><path d="M19 28v12" stroke="#fff" stroke-opacity=".5" stroke-width="2.5" stroke-linecap="round"/></svg>`,
   acai:`<svg viewBox="0 0 58 58" aria-hidden="true"><rect width="58" height="58" fill="var(--acai)"/><path d="M17 24h24l-3 20a4 4 0 0 1-4 3.4H24A4 4 0 0 1 20 44Z" fill="#8a64ab"/><path d="M16 22h26v4H16z" rx="2" fill="#6b4c86"/><circle cx="24" cy="19" r="4.5" fill="#f4c542"/><circle cx="32" cy="18" r="5" fill="#e85a6c"/><path d="M36 14c3 0 5 2 5 5h-6z" fill="#7bbf6a"/><path d="M22 33h14" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/></svg>`,
   pasteis:`<svg viewBox="0 0 58 58" aria-hidden="true"><rect width="58" height="58" fill="var(--past)"/><path d="M11 36c0-9 8-17 18-17s18 8 18 17Z" fill="#e8b45a"/><path d="M11 36h36a3 3 0 0 1-3 3H14a3 3 0 0 1-3-3Z" fill="#b7802a"/><path d="M16 36v-3m5 3v-3m5 3v-3m5 3v-3m5 3v-3m5 3v-3" stroke="#fbf2e3" stroke-width="2" stroke-linecap="round"/><path d="M22 26c3-3 7-4 11-3" stroke="#fff" stroke-opacity=".5" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`,
   caldos:`<svg viewBox="0 0 58 58" aria-hidden="true"><rect width="58" height="58" fill="var(--cald)"/><path d="M24 12c-2 3 2 4 0 7m6-8c-2 3 2 4 0 7m6-6c-2 3 2 4 0 7" stroke="#9db892" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M11 27h36c0 10-8 17-18 17S11 37 11 27Z" fill="#5d7f52"/><ellipse cx="29" cy="27" rx="18" ry="3.5" fill="#8fae7f"/><circle cx="23" cy="27" r="1.6" fill="#e8b45a"/><circle cx="33" cy="26.5" r="1.4" fill="#e85a6c"/><path d="M22 47h14" stroke="#5d7f52" stroke-width="3" stroke-linecap="round"/></svg>`
@@ -27,20 +28,39 @@ const MENU = [
      {id:'p11',n:'Carne com mussarela',p:20},{id:'p12',n:'Carne com catupiry',p:20},
      {id:'p13',n:'Pizza',d:'Mussarela, tomatinho cereja, azeitonas e orégano',p:20}]},
    {g:'Meia lua doce', items:[
-     {id:'p14',n:'Nutella',p:12,pre:'Meia lua de'},{id:'p15',n:'Doce de leite',p:10,pre:'Meia lua de'}]},
-   {g:'Adicionais', items:[{id:'p16',n:'Sachês de ketchup e mostarda',p:0,pre:''}]}]},
+     {id:'p14',n:'Nutella',p:12,pre:'Meia lua de',simple:1},{id:'p15',n:'Doce de leite',p:10,pre:'Meia lua de',simple:1}]}]},
  {id:'caldos', t:'Caldos', s:'Quentinhos, servidos na hora', groups:[
    {g:'Caldos', items:[
-     {id:'c1',n:'Feijão',p:30},{id:'c2',n:'Kenga',p:30},{id:'c3',n:'Caldo verde',p:35,pre:''},
-     {id:'c4',n:'Canja',p:35,pre:''},{id:'c5',n:'Sopa de legumes',p:35,pre:''},
-     {id:'c6',n:'Mandioquinha',p:35},{id:'c7',n:'Mandioca com costela',p:35}]},
-   {g:'Adicionais', items:[
-     {id:'c8',n:'Sachê de pimenta',p:0,pre:''},{id:'c9',n:'Salsa e cebolinha',p:0,pre:''},
-     {id:'c10',n:'Queijo mussarela',p:2,pre:'Adicional de'},{id:'c11',n:'Torrada',p:2,pre:''}]}]}
+     {id:'c1',n:'Feijão',p:30,d:'Nosso caldo de feijão leva cubinhos de bacon e pedaços de linguiça calabresa.'},
+     {id:'c2',n:'Kenga',p:30,d:'Mandioca, frango desfiado, milho e cubinhos de bacon. Tudo refogado com alho, cebola e um toque de temperos especiais da casa.'},
+     {id:'c3',n:'Caldo verde',p:35,pre:'',d:'Nossa base leva batata cozida e batida, misturada com couve e temperos especiais da casa. Finalizado com bacon e pedaços de linguiça calabresa.'},
+     {id:'c4',n:'Canja',p:35,pre:'',d:'Feita com frango desfiado, arroz, cenoura, refogado de alho e cebola, e temperos especiais da casa.'},
+     {id:'c5',n:'Sopa de legumes',p:35,pre:'',d:'Nossa sopa é preparada com uma seleção de legumes: batata, cenoura, chuchu e repolho, combinados com carne moída e macarrão. Tudo refogado com alho, cebola e temperos especiais da casa.'},
+     {id:'c6',n:'Mandioquinha',p:35,d:'Nosso caldo é preparado com mandioquinha, refogada com alho, cebola e um toque de temperos especiais da casa. Para finalizar, uma porção generosa de bacon.'},
+     {id:'c7',n:'Mandioca com costela',p:35,d:'Nossa mandioca é cozida e batida, combinada com carne bovina e costela desfiadas. Tudo isso refogado com alho, cebola e temperos especiais da casa.'}]}]},
+ {id:'bebidas', t:'Bebidas', s:'Geladinhas para acompanhar', groups:[
+   {g:'Refrigerante lata', items:[
+     {id:'b1',n:'Coca-Cola lata',p:8,pre:''},{id:'b2',n:'Coca-Cola Zero lata',p:8,pre:''},
+     {id:'b3',n:'Fanta Laranja lata',p:8,pre:''},{id:'b4',n:'Guaraná lata',p:8,pre:''}]},
+   {g:'Suco Del Valle', items:[
+     {id:'b5',n:'Del Valle uva',p:8,pre:''},{id:'b6',n:'Del Valle manga',p:8,pre:''},{id:'b7',n:'Del Valle pêssego',p:8,pre:''}]},
+   {g:'Refrigerante 1 litro', items:[
+     {id:'b8',n:'Coca-Cola 1 litro',p:13,pre:''},{id:'b9',n:'Coca-Cola Zero 1 litro',p:13,pre:''}]}]}
 ];
 const PRE = {pasteis:'Pastel de', caldos:'Caldo de', acai:'Açaí'};
-const ACOMP = ['Leite condensado','Leite em pó','Sucrilhos','Chocobol','Banana'];
-const ADDS = [{n:'Kiwi',p:6},{n:'Morango',p:5},{n:'Manga',p:4},{n:'Granola',p:4},{n:'Paçoca',p:4}];
+// Opções escolhidas por item (abre a janela "monte o seu"). free = grátis, paid = adicionais pagos.
+// Itens com simple:1 (ex.: meia lua doce) não abrem a janela.
+const CUSTOM = {
+  acai:    {paidT:'Adicionais · escolha ao montar cada copo', freeT:'Acompanhamentos · grátis, escolha à vontade', infoT:'Acompanhamentos grátis',
+            free:['Leite condensado','Leite em pó','Sucrilhos','Chocobol','Banana'],
+            paid:[{n:'Kiwi',p:6},{n:'Morango',p:5},{n:'Manga',p:4},{n:'Granola',p:4},{n:'Paçoca',p:4}]},
+  pasteis: {paidT:'Adicionais · escolha ao montar cada pastel salgado', freeT:'Grátis', infoT:'Grátis',
+            free:['Sachês de ketchup e mostarda'],
+            paid:[{n:'Azeitona',p:2},{n:'Ovo cozido',p:2},{n:'Catupiry',p:2},{n:'Cheddar',p:2}]},
+  caldos:  {paidT:'Adicionais · escolha ao montar cada caldo', freeT:'Grátis', infoT:'Grátis',
+            free:['Sachê de pimenta','Salsa e cebolinha'],
+            paid:[{n:'3 torradas',p:3},{n:'Queijo mussarela ralado',p:3}]}
+};
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -48,6 +68,7 @@ const brl = v => v === 0 ? 'grátis' : 'R$ ' + v.toFixed(2).replace('.', ',');
 const ITEM = {};
 MENU.forEach(c => c.groups.forEach(g => g.items.forEach(i => {
   i.cat = c.id;
+  i.custom = !!CUSTOM[c.id] && !i.simple;
   i.full = i.pre === '' ? i.n : (i.pre || PRE[c.id]) + ' ' + (i.acai ? i.n.replace('Copo ', '') : i.n.toLowerCase());
   ITEM[i.id] = i;
 })));
@@ -57,7 +78,7 @@ try { const t = localStorage.getItem('maidens-tab'); if (MENU.some(c => c.id ===
 let cart = [];  // {key,id,qty,acomp:[],adds:[]}
 try { cart = JSON.parse(localStorage.getItem('maidens-cart') || '[]').filter(l => ITEM[l.id]); } catch (e) {}
 const save = () => { try { localStorage.setItem('maidens-cart', JSON.stringify(cart)); } catch (e) {} };
-const unit = l => ITEM[l.id].p + l.adds.reduce((s, n) => s + ADDS.find(a => a.n === n).p, 0);
+const unit = l => ITEM[l.id].p + l.adds.reduce((s, n) => s + ((CUSTOM[ITEM[l.id].cat]?.paid || []).find(a => a.n === n)?.p || 0), 0);
 const qtyOf = id => cart.filter(l => l.id === id).reduce((s, l) => s + l.qty, 0);
 
 function addSimple(id, d) {
@@ -70,7 +91,7 @@ function addSimple(id, d) {
 
 function ctl(i) {
   const q = qtyOf(i.id);
-  if (i.acai) return `<div class="ctl">${q ? `<span class="badge">${q}</span>` : ''}<button class="rb add" data-acai="${i.id}" aria-label="Montar ${esc(i.n)}">+</button></div>`;
+  if (i.custom) return `<div class="ctl">${q ? `<span class="badge">${q}</span>` : ''}<button class="rb add" data-custom="${i.id}" aria-label="Montar ${esc(i.n)}">+</button></div>`;
   if (!q) return `<div class="ctl"><button class="rb add" data-add="${i.id}" aria-label="Adicionar ${esc(i.n)}">+</button></div>`;
   return `<div class="ctl"><button class="rb" data-sub="${i.id}" aria-label="Remover um">−</button><span class="q">${q}</span><button class="rb" data-add="${i.id}" aria-label="Adicionar mais um">+</button></div>`;
 }
@@ -84,18 +105,20 @@ function renderMenu() {
         <div class="list">${g.items.map(i => `
           <div class="item"><div class="tx"><div class="n">${esc(i.n)}</div>${i.d ? `<div class="d">${esc(i.d)}</div>` : ''}<span class="price ${i.p ? '' : 'free'}">${brl(i.p)}</span></div>${ctl(i)}</div>`).join('')}
         </div>`).join('')}
-      ${c.id === 'acai' ? `<h3>Acompanhamentos grátis</h3><div class="list"><div class="chips-note">${ACOMP.map(a => `<span>${a}</span>`).join('')}</div></div>
-        <h3>Adicionais</h3><div class="list">${ADDS.map(a => `<div class="item"><div class="tx"><div class="n">${a.n}</div></div><span class="price">${brl(a.p)}</span></div>`).join('')}</div>` : ''}
+      ${CUSTOM[c.id] ? `<h3>${CUSTOM[c.id].paidT}</h3><div class="list">${CUSTOM[c.id].paid.map(a => `<div class="item"><div class="tx"><div class="n">${a.n}</div></div><span class="price">+ ${brl(a.p)}</span></div>`).join('')}</div>
+        <h3>${CUSTOM[c.id].infoT}</h3><div class="list"><div class="chips-note">${CUSTOM[c.id].free.map(a => `<span>${a}</span>`).join('')}</div></div>` : ''}
     </section>`).join('');
 }
 
-/* açaí */
+/* monte o seu: açaí, pastéis e caldos — cada item com as próprias escolhas */
 let cur = null, pick = {acomp:new Set(), adds:new Set()};
-function openAcai(id) {
+function openCustom(id) {
   cur = ITEM[id]; pick = {acomp:new Set(), adds:new Set()};
-  $('#acaiT').textContent = 'Açaí ' + cur.n.replace('Copo ', '');
-  $('#acomp').innerHTML = ACOMP.map(a => `<button class="chip" aria-pressed="false" data-ac="${a}">${a}</button>`).join('');
-  $('#adds').innerHTML = ADDS.map(a => `<label class="opt"><input type="checkbox" data-ad="${a.n}"><span>${a.n}</span><b>+ ${brl(a.p)}</b></label>`).join('');
+  const cfg = CUSTOM[cur.cat];
+  $('#acaiT').textContent = cur.full;
+  $('#freeLbl').textContent = cfg.freeT;
+  $('#acomp').innerHTML = cfg.free.map(a => `<button class="chip" aria-pressed="false" data-ac="${a}">${a}</button>`).join('');
+  $('#adds').innerHTML = cfg.paid.map(a => `<label class="opt"><input type="checkbox" data-ad="${a.n}"><span>${a.n}</span><b>+ ${brl(a.p)}</b></label>`).join('');
   acaiTot(); open('#acaiSheet');
 }
 function acaiTot() { $('#acaiTot').textContent = brl(unit({id:cur.id, adds:[...pick.adds]})); }
@@ -108,7 +131,8 @@ $('#adds').addEventListener('change', e => {
   const n = e.target.dataset.ad; e.target.checked ? pick.adds.add(n) : pick.adds.delete(n); acaiTot();
 });
 $('#acaiAdd').addEventListener('click', () => {
-  const acomp = ACOMP.filter(a => pick.acomp.has(a)), adds = ADDS.map(a => a.n).filter(n => pick.adds.has(n));
+  const cfg = CUSTOM[cur.cat];
+  const acomp = cfg.free.filter(a => pick.acomp.has(a)), adds = cfg.paid.map(a => a.n).filter(n => pick.adds.has(n));
   const key = [cur.id, ...acomp, '|', ...adds].join(',');
   const l = cart.find(x => x.key === key);
   l ? l.qty++ : cart.push({key, id:cur.id, qty:1, acomp, adds});
@@ -204,8 +228,8 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 $('#openCart').addEventListener('click', () => { renderCart(); open('#cartSheet'); });
 
 $('#menu').addEventListener('click', e => {
-  const b = e.target.closest('[data-add],[data-sub],[data-acai]'); if (!b) return;
-  if (b.dataset.acai) return openAcai(b.dataset.acai);
+  const b = e.target.closest('[data-add],[data-sub],[data-custom]'); if (!b) return;
+  if (b.dataset.custom) return openCustom(b.dataset.custom);
   addSimple(b.dataset.add || b.dataset.sub, b.dataset.add ? 1 : -1);
 });
 
