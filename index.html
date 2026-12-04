@@ -23,6 +23,7 @@
 <nav aria-label="Categorias"><div class="wrap tabs" id="tabs">
   <button class="tab" data-t="acai">Açaí</button>
   <button class="tab" data-t="pasteis">Pastéis</button>
+  <button class="tab" data-t="coxinhas">Coxinhas</button>
   <button class="tab" data-t="caldos">Caldos</button>
   <button class="tab" data-t="bebidas">Bebidas</button>
 </div></nav>
@@ -41,8 +42,9 @@
 <div class="sheet" id="acaiSheet" role="dialog" aria-modal="true" aria-labelledby="acaiT">
   <div class="sh-h"><h2 id="acaiT">Açaí</h2><button class="x" data-close aria-label="Fechar">✕</button></div>
   <div class="sh-b">
-    <div class="lbl" id="freeLbl">Grátis</div>
-    <div class="chips" id="acomp"></div>
+    <div id="sizeBox" hidden><div class="lbl">Tamanho</div><div class="seg" id="sizeSeg" style="--n:3"></div></div>
+    <div id="freeBox"><div class="lbl" id="freeLbl">Grátis</div>
+    <div class="chips" id="acomp"></div></div>
     <div class="lbl">Adicionais</div>
     <div id="adds"></div>
   </div>
